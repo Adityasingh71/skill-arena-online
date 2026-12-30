@@ -1,0 +1,20 @@
+# Production infra: run `docker compose up -d` for Postgres + Redis,
+# then apply database/schema.sql. The demo app itself runs with JSON storage.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: skillarena
+      POSTGRES_USER: skillarena
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    volumes: ["redisdata:/data"]
+volumes:
+  pgdata:
+  redisdata:

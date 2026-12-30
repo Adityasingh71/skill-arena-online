@@ -1,0 +1,19 @@
+# One-click deploy to Render (free tier): render.com → New → Web Service →
+# connect your GitHub repo (upload skill-arena-online.zip contents) → it reads this file.
+# Website + API + Socket.io all run from this single service on one public URL.
+services:
+  - type: web
+    name: skillarena
+    env: node
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: RAKE_PERCENT
+        value: "8"
+      - key: PAYMENT_MODE
+        value: simulation
+      - key: NODE_ENV
+        value: production
